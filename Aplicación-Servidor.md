@@ -7,7 +7,7 @@ public class Servidor  {
 		
 		mimarco.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 			
-	}	
+	}
 }
 
 class MarcoServidor extends JFrame implements Runnable{
@@ -33,8 +33,7 @@ class MarcoServidor extends JFrame implements Runnable{
 		//Creamos un hilo
 		Thread miHilo = new Thread(this);
 		
-		miHilo.start();
-		
+		miHilo.start();	
 	}
 
 	@Override
@@ -82,7 +81,8 @@ class MarcoServidor extends JFrame implements Runnable{
 				 * el cliente que recibe el comentario del remitente */
 				Socket enviaDestinatario = new Socket(ip, 9090);
 				
-				ObjectOutputStream paqueteReenvio = new ObjectOutputStream(enviaDestinatario.getOutputStream());
+				ObjectOutputStream paqueteReenvio = new 
+                                       ObjectOutputStream(enviaDestinatario.getOutputStream());
 				
 				/* Metemos dentro de paqueteReenvio el objeto paqueteRecibido */
 				paqueteReenvio.writeObject(paquete_recibido);
@@ -97,9 +97,7 @@ class MarcoServidor extends JFrame implements Runnable{
 		} catch (IOException | ClassNotFoundException e) {
 			
 			e.printStackTrace();
-			
 		}
-		
 	}
 }
 ~~~
