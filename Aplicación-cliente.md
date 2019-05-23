@@ -42,7 +42,8 @@ class LaminaMarcoCliente extends JPanel implements Runnable {
 		JLabel texto = new JLabel("-CHAT-");
 		add(texto);
 		
-		// Campo de texto en el que especificamos la dirección ip de la persona con la que queremos chatear.
+		// Campo de texto en el que especificamos la dirección ip de la persona 
+                // con la que queremos chatear.
 		ip = new JTextField(8);
 		add(ip);
 		
