@@ -1,3 +1,4 @@
+### Este server tiene que recibir los datos y a la vez permanecer a la escucha del puerto que le especificamos en el lado cliente.
 ~~~
 public class Servidor  {
 
@@ -8,9 +9,10 @@ public class Servidor  {
 		mimarco.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);			
 	}
 }
-
+~~~
 ***
-
+### Para hacer estas dos cosas a la vez, deberemos utilizar threads > implemntamos la interfaz _Runnable_ y su método _run()_.
+~~~
 class MarcoServidor extends JFrame implements Runnable{
 
 	private static final long serialVersionUID = 1L;
