@@ -119,5 +119,42 @@ private class EnviaTexto implements ActionListener{
 				
 	}
 ~~~
+### Hemos implementado la Interfaz Runnable en la clase principal LaminaMarcoCliente, con lo cual implementamos el método run() que será el que se encargue de mantener la aplicación cliente siempre a la escucha de nuevos mensajes que podamos recibir: 
+
+~~~
+         /* Dentro de este método run es donde implementamos el código para que esta 
+          * clase esté permanentemente a la escucha. 
+	  */
+	@Override
+	public void run() {
+		
+		try {
+			/***/
+			ServerSocket servidorCliente = new ServerSocket(9090);
+			
+			/* Canal por el que recibe la informacion */
+			Socket cliente;
+			PaqueteEnvio paqueteRecibido;
+			
+			while(true) {
+				
+				cliente = servidorCliente.accept();
+				ObjectInputStream flujoentrada = new ObjectInputStream(cliente.getInputStream());
+				
+				/** Parseamos porque readPbject nos devuelve un objeto genérico */
+				paqueteRecibido = (PaqueteEnvio) flujoentrada.readObject();
+				
+				campochat.append("\n" + paqueteRecibido.getNick() + ": " + paqueteRecibido.getMensaje());
+			}
+			
+		} catch(Exception e) {
+			System.out.println(e.getMessage());
+		}
+		
+	}
+~~~
+
+
+
 
 
