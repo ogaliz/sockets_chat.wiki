@@ -13,6 +13,7 @@ public class Servidor  {
 class MarcoServidor extends JFrame implements Runnable{
 
 	private static final long serialVersionUID = 1L;
+        private	JTextArea areatexto;
 
         // CONSTRUCTOR
 	public MarcoServidor(){
@@ -20,15 +21,13 @@ class MarcoServidor extends JFrame implements Runnable{
 		setBounds(1200,300,280,350);
 			
 		JPanel milamina= new JPanel();
-		
 		milamina.setLayout(new BorderLayout());
 		
 		areatexto=new JTextArea();
 		
 		milamina.add(areatexto,BorderLayout.CENTER);
 		
-		add(milamina);
-		
+		add(milamina);		
 		setVisible(true);
 		
 		//Creamos un hilo
@@ -37,8 +36,6 @@ class MarcoServidor extends JFrame implements Runnable{
 		miHilo.start();
 		
 	}
-	
-	private	JTextArea areatexto;
 
 	@Override
 	public void run() {
