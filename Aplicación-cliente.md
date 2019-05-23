@@ -153,7 +153,41 @@ private class EnviaTexto implements ActionListener{
 		
 	}
 ~~~
+### Clase en la que almacenamos los datos que almacenamos desde los elementos de la interfaz y la Serializamos para poder mandar el Objeto a través de la red.  
+~~~
+/** Esta clase encapsula las tres caracteristicas que enviamos al Servidor 
+ * Todas las instancias de esta clase van a ser capaces de convertirse en bytes y enviarse por la red. */
+class PaqueteEnvio implements Serializable {
+	
+	private static final long serialVersionUID = 1L;
+	private String nick, ip, mensaje;
 
+	public String getNick() {
+		return nick;
+	}
+
+	public void setNick(String nick) {
+		this.nick = nick;
+	}
+
+	public String getIp() {
+		return ip;
+	}
+
+	public void setIp(String ip) {
+		this.ip = ip;
+	}
+
+	public String getMensaje() {
+		return mensaje;
+	}
+
+	public void setMensaje(String mensaje) {
+		this.mensaje = mensaje;
+	}
+	
+}
+~~~
 
 
 
