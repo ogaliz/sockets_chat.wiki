@@ -13,7 +13,7 @@ cliente implementará la interfaz Runnable.
 ## FUNCIONAMIENTO: 
 * Copiar la aplicación cliente en tantas máquinas como queramos. 
 * Por el momento necesitamos conocer la IP de la aplicación cliente al que queremos mandar un mensaje. 
-* Para poder correr esta app deberemos de cambiar la IP en la linea 73 de la Aplicación Cliente. 
+* Para poder correr esta app deberemos de **cambiar la IP en la linea 73 de la Aplicación Cliente**. 
 
 
 ***
